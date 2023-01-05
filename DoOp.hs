@@ -13,3 +13,9 @@ myElem _ [] = False
 myElem elem (a:ax)
     | elem /= a = myElem elem ax
     | elem == a = True
+
+safeDiv :: Int -> Int -> Maybe Int
+safeDiv x y
+    | x == 0 = Nothing
+    | y == 0 = Nothing
+    | otherwise = Just (div x y)
