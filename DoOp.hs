@@ -8,14 +8,24 @@
 main :: IO ()
 main = putStrLn $ "hello"
 
+-- 1)
 myElem :: Eq a => a -> [a] -> Bool
 myElem _ [] = False
 myElem elem (a:ax)
     | elem /= a = myElem elem ax
     | elem == a = True
 
+-- 2)
 safeDiv :: Int -> Int -> Maybe Int
 safeDiv x y
     | x == 0 = Nothing
     | y == 0 = Nothing
     | otherwise = Just (div x y)
+
+-- 3)
+safeNth :: [a] -> Int -> Maybe a
+safeNth  [] _ = Nothing
+safeNth  (x:_) 0 = Just x
+safeNth  (_:x) n
+    | n < 0 = Nothing
+    | otherwise = safeNth x (n - 1)
