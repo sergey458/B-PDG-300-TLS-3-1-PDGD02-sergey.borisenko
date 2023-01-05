@@ -17,7 +17,6 @@ myElem elem (a:ax)
 
 -- 2)
 safeDiv :: Int -> Int -> Maybe Int
-safeDiv 0 _ = Nothing
 safeDiv _ 0 = Nothing
 safeDiv x y = Just (div x y)
 
@@ -42,4 +41,7 @@ myLookup key (x:xs)
     | otherwise = myLookup key xs
 
 -- 6)
---maybeDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
+maybeDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
+maybeDo z Nothing y = Nothing
+maybeDo z x Nothing = Nothing
+maybeDo z (Just x) (Just y) = Just (z x y)
