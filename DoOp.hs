@@ -29,3 +29,9 @@ safeNth  (x:_) 0 = Just x
 safeNth  (_:x) n
     | n < 0 = Nothing
     | otherwise = safeNth x (n - 1)
+
+-- 4)
+safeSucc :: Maybe Int -> Maybe Int
+safeSucc Nothing = Nothing
+safeSucc (Just x) = (Just (x + 1))
+--otherwise = Just (x)
