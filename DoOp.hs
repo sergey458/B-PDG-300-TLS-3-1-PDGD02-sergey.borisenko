@@ -24,9 +24,9 @@ safeDiv x y
 
 -- 3)
 safeNth :: [a] -> Int -> Maybe a
-safeNth  [] _ = Nothing
-safeNth  (x:_) 0 = Just x
-safeNth  (_:x) n
+safeNth [] _ = Nothing
+safeNth (x:_) 0 = Just x
+safeNth (_:x) n
     | n < 0 = Nothing
     | otherwise = safeNth x (n - 1)
 
@@ -34,4 +34,10 @@ safeNth  (_:x) n
 safeSucc :: Maybe Int -> Maybe Int
 safeSucc Nothing = Nothing
 safeSucc (Just x) = (Just (x + 1))
---otherwise = Just (x)
+
+-- 5)
+myLookup :: Eq a => a -> [(a, b)] -> Maybe b
+myLookup _ [] = Nothing
+myLookup key (x:xs)
+    | fst x == key = Just (snd x)
+    | otherwise = myLookup key xs
