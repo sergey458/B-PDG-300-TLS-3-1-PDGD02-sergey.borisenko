@@ -8,19 +8,19 @@
 main :: IO ()
 main = putStrLn $ "hello"
 
--- 1)
+-- 1) Détecte un élément dans une liste
 myElem :: Eq a => a -> [a] -> Bool
 myElem _ [] = False
 myElem elem (a:ax)
     | elem /= a = myElem elem ax
     | elem == a = True
 
--- 2)
+-- 2) Division sûre, cas de x/0
 safeDiv :: Int -> Int -> Maybe Int
 safeDiv _ 0 = Nothing
 safeDiv x y = Just (div x y)
 
--- 3)
+-- 3) Renvoie la valeur d'une liste en fonction de l'indice sinon Nothing
 safeNth :: [a] -> Int -> Maybe a
 safeNth [] _ = Nothing
 safeNth (x:_) 0 = Just x
@@ -33,14 +33,14 @@ safeSucc :: Maybe Int -> Maybe Int
 safeSucc Nothing = Nothing
 safeSucc (Just x) = (Just (x + 1))
 
--- 5)
+-- 5) Renvoie une valeur d'un dictionnaire en fonction de la clé
 myLookup :: Eq a => a -> [(a, b)] -> Maybe b
 myLookup _ [] = Nothing
 myLookup key (x:xs)
     | fst x == key = Just (snd x)
     | otherwise = myLookup key xs
 
--- 6)
+-- 6) Applique une opération aux 2 paramètres
 maybeDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
 maybeDo z Nothing y = Nothing
 maybeDo z x Nothing = Nothing
@@ -68,7 +68,7 @@ isNumber (x:xs)
     | isDigit x == True = isNumber xs
     | isDigit x == False = False
 
--- 7)
+-- 7) Renvoie la chaîne de caractères si c'est un nombre
 readInt :: [Char] -> Maybe Int
 readInt [] = Nothing
 readInt (x:xs)
