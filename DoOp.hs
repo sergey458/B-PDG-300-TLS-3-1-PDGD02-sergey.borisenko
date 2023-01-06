@@ -45,3 +45,37 @@ maybeDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
 maybeDo z Nothing y = Nothing
 maybeDo z x Nothing = Nothing
 maybeDo z (Just x) (Just y) = Just (z x y)
+
+-- Détecte des CHIFFRES
+isDigit :: Char -> Bool
+isDigit c
+    | c == '0' = True
+    | c == '1' = True
+    | c == '2' = True
+    | c == '3' = True
+    | c == '4' = True
+    | c == '5' = True
+    | c == '6' = True
+    | c == '7' = True
+    | c == '8' = True
+    | c == '9' = True
+    | otherwise = False
+
+-- Détecte des nombres, problème quand pas de paramètres
+isNumber :: [Char] -> Bool
+isNumber [] = True
+isNumber (x:xs)
+    | isDigit x == True = isNumber xs
+    | isDigit x == False = False
+
+-- 7)
+readInt :: [Char] -> Maybe Int
+readInt [] = Nothing
+readInt (x:xs)
+    | isNumber (x:xs) == False = Nothing
+    | otherwise = (Just (read (x:xs)::Int))
+
+-- 8)
+--getLineLength :: IO Int
+--getLineLength x = (getLine (x :: IO String)) ::  IO Int
+--getLine (x::IO Int)
