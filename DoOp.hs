@@ -79,3 +79,8 @@ readInt (x:xs)
 -- 8) Renvoie la longeur de la ligne entrée
 getLineLength :: IO Int
 getLineLength = getLine >>= (\str -> return (length str))
+
+-- 9)
+printAndGetLength :: String -> IO Int
+printAndGetLength x = putStrLn x >> return (length x)
+--printAndGetLength = getLine >>= (\str -> return (length str))
