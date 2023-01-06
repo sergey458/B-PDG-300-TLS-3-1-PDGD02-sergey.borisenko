@@ -49,16 +49,16 @@ maybeDo z (Just x) (Just y) = Just (z x y)
 -- Détecte des CHIFFRES
 isDigit :: Char -> Bool
 isDigit c
-    | c == '0' = True
-    | c == '1' = True
-    | c == '2' = True
-    | c == '3' = True
-    | c == '4' = True
-    | c == '5' = True
-    | c == '6' = True
-    | c == '7' = True
-    | c == '8' = True
-    | c == '9' = True
+    | (max c '0' == '0') && (min c '0' == '0') = True
+    | (max c '1' == '1') && (min c '1' == '1') = True
+    | (max c '2' == '2') && (min c '2' == '2') = True
+    | (max c '3' == '3') && (min c '3' == '3') = True
+    | (max c '4' == '4') && (min c '4' == '4') = True
+    | (max c '5' == '5') && (min c '5' == '5') = True
+    | (max c '6' == '6') && (min c '6' == '6') = True
+    | (max c '7' == '7') && (min c '7' == '7') = True
+    | (max c '8' == '8') && (min c '8' == '8') = True
+    | (max c '9' == '9') && (min c '9' == '9') = True
     | otherwise = False
 
 -- Détecte des nombres, problème quand pas de paramètres
@@ -94,14 +94,17 @@ doBoxString lar lon air
     | air < lon = "-"++(doBoxString lar lon (air - 1))
     | air > lar * lon - lon = "-"++(doBoxString lar lon (air - 1))
     | (air - 1) `mod` lon == 0 = "|\n"++(doBoxString lar lon (air - 1))
-    | (air `mod` lon == 0) && (air /= lon) = "|"++(doBoxString lar lon (air - 1))
+    | air `mod` lon == 0 && air /= lon = "|"++(doBoxString lar lon (air - 1))
     | air == lon = (doBoxString lar lon (air - 1))
     | otherwise = " "++(doBoxString lar lon (air - 1))
 
 -- 10) 
 printBox :: Int -> IO ()
 printBox x
-    | x <= 0 = return ()
-    | x == 1 = putStrLn "++" >> return ()
-    | x == 2 = putStrLn "+--+\n+--+" >> return ()
-    | otherwise = putStrLn (doBoxString x (x * 2) (x * 2 * x)) >>  return ()
+    | max x 0 == 0 = return ()
+    | max x 1 == 1 = putStrLn "++" >> return ()
+    | max x 2 == 2 = putStrLn "+--+\n+--+" >> return ()
+    | otherwise = putStrLn (doBoxString x (x * 2) (x * 2 * x)) >> return ()
+
+myCompare :: Char -> Char -> Char
+myCompare a b = max a b
