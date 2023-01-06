@@ -72,10 +72,11 @@ isNumber (x:xs)
 readInt :: [Char] -> Maybe Int
 readInt [] = Nothing
 readInt (x:xs)
-    | isNumber (x:xs) == False = Nothing
+    | x == '-' && isNumber xs == False = Nothing
+    | x /= '-' && isNumber (x:xs) == False = Nothing
     | otherwise = (Just (read (x:xs)::Int))
 
 -- 8)
---getLineLength :: IO Int
+getLineLength :: IO Int
 --getLineLength x = (getLine (x :: IO String)) ::  IO Int
---getLine (x::IO Int)
+getLineLength = getLine >>= putStrLn >> return 1
