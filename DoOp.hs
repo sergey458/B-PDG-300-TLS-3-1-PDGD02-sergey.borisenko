@@ -80,7 +80,28 @@ readInt (x:xs)
 getLineLength :: IO Int
 getLineLength = getLine >>= (\str -> return (length str))
 
--- 9)
+-- 9) Affiche la String (paramètre) et sa taille
 printAndGetLength :: String -> IO Int
 printAndGetLength x = putStrLn x >> return (length x)
---printAndGetLength = getLine >>= (\str -> return (length str))
+
+-- lar : largeur, lon : longueur, air : tous les caractères (tours)
+doBoxString :: Int -> Int -> Int -> String
+doBoxString lar lon 0 = "+"
+doBoxString lar lon air
+    | air == lar * lon = "+"++(doBoxString lar lon (air - 1))
+    | air == lon - 1 = "+"++(doBoxString lar lon (air - 1))
+    | air + lon - 1 == lar * lon = "+\n"++(doBoxString lar lon (air - 1))
+    | air < lon = "-"++(doBoxString lar lon (air - 1))
+    | air > lar * lon - lon = "-"++(doBoxString lar lon (air - 1))
+    | (air - 1) `mod` lon == 0 = "|\n"++(doBoxString lar lon (air - 1))
+    | (air `mod` lon == 0) && (air /= lon) = "|"++(doBoxString lar lon (air - 1))
+    | air == lon = (doBoxString lar lon (air - 1))
+    | otherwise = " "++(doBoxString lar lon (air - 1))
+
+-- 10) 
+printBox :: Int -> IO ()
+printBox x
+    | x <= 0 = return ()
+    | x == 1 = putStrLn "++" >> return ()
+    | x == 2 = putStrLn "+--+\n+--+" >> return ()
+    | otherwise = putStrLn (doBoxString x (x * 2) (x * 2 * x)) >>  return ()
