@@ -76,7 +76,6 @@ readInt (x:xs)
     | x /= '-' && isNumber (x:xs) == False = Nothing
     | otherwise = (Just (read (x:xs)::Int))
 
--- 8)
+-- 8) Renvoie la longeur de la ligne entrée
 getLineLength :: IO Int
---getLineLength x = (getLine (x :: IO String)) ::  IO Int
-getLineLength = getLine >>= putStrLn >> return 1
+getLineLength = getLine >>= (\str -> return (length str))
